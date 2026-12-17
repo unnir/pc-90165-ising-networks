@@ -1,0 +1,11 @@
+2026-12-17 16:06:36 UTC
+cd work/ising
+python3.12 -BS ../../inputs/ising/verifier/check.py q9n4b >q9n4b/check.txt || exit
+python3.12 -IS -c 'import json; d=json.load(open("q9n4b/check.txt"));print(d["theta_decimal_interval"],d["status"],d["work_used"])'
+python3.12 -BS ../../inputs/ising/verifier/check.py mir275b --work-limit 45000000 --seconds 900 > mir275b/check.txt
+code=$?
+python3.12 -IS -c 'import json; d=json.load(open("mir275b/check.txt"));print(d.get("theta_decimal_interval"),d.get("status"),d.get("valid"),d.get("reason"),d.get("polynomial_computation"),d.get("work_used"))'
+exit $code
+['4.49326339162039145082', '4.49326339162039145083'] target_met 3623962
+['5.04865344245013225578', '5.04865344245013225579'] target_met True None {'algorithm': 'degree-one/two elimination and frontier parity dynamic programming', 'virtual_edges': 1680, 'eliminated_vertices': 0, 'state_visits': 1956087, 'peak_states': 16384} 29730705
+Exit 0 2026-12-17 16:08:44 UTC

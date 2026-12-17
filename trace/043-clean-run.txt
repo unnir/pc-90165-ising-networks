@@ -1,0 +1,5 @@
+2026-12-17 16:17:32 UTC
+cd release; python3.12 -IS replay.py --fetch
+[interpreter paths and stack frames omitted]
+urllib.error.URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)>
+Exit 1 2026-12-17 16:17:32 UTC

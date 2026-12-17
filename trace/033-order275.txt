@@ -1,0 +1,10 @@
+2026-12-17 16:06:28 UTC
+cd work/ising; python3.12 -BS ord.py 11 experiments/mir.tree 18984,18984 mirbase mir275 40 200 339; python3.12 -BS ord.py mirbase mir275b 340 30 613; python3.12 -BS ord.py mirbase mir275c 360 820 125
+n 560 work 3.74636e+07 visits 2.33204e+06 max 14 mem 5.65652e+07 cost 7.55052e+09
+degree budget 11 vertices 560 edges 1680 degrees [(3, 147), (4, 166), (5, 42), (6, 18), (8, 26), (9, 18), (10, 6), (11, 137)]
+verify (37463723, 2332051, 16384, 888)
+n 560 work 3.13171e+07 visits 1.95607e+06 max 14 mem 5.55965e+07 cost 6.23387e+09
+verify (31317347, 1956087, 16384, 888)
+n 560 work 3.29092e+07 visits 2.01109e+06 max 14 mem 5.55965e+07 cost 6.66716e+09
+verify (32909451, 2011107, 16384, 885)
+Exit 0 2026-12-17 16:06:29 UTC

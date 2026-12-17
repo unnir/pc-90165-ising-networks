@@ -1,0 +1,24 @@
+2026-12-17 15:51:18 UTC
+cd work/ising
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --offline --no-project --python 3.12 --with numpy --with scipy python -B - <<'PY'
+from itertools import product,combinations_with_replacement
+for q in range(7,12):
+ m=q-3
+ feasible=[]
+ for a,b,c in product(range(m+1),repeat=3):
+  if min(a,b,c)==0:
+   if not max(a,b,c):feasible.append((a,b,c))
+  elif sorted((a,b,c))[:2]!=[1,1] or max(a,b,c)==1:feasible.append((a,b,c))
+ star,ring=0,0
+ for a,b,c in feasible:
+  for x,y,z in feasible:
+   if a+x+1>m or c+z>m:continue
+   star+=sum(1 for g,h,s in feasible if g+1+y<=m and h+1+b<=m and s+z+c<=m)
+ print(q,len(feasible),star)
+PY
+7 56 278
+8 114 2121
+9 202 13364
+10 326 71539
+11 492 320180
+Exit 0 2026-12-17 15:51:19 UTC

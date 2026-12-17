@@ -1,0 +1,21 @@
+2026-12-17 16:29:28 UTC
+cd release; python3.12 -ESB - <<'PY'
+from finite import *
+from bounds import transfer, transition, ring
+for q in (9,11):
+ n,b=materialize(q);p=list(plan(n,b))
+ tree = ring((None,)*3) if q==9 else mark(degree_eleven(),11)[0]
+ for z,phase in ((Q(7,10),-1),(Q(3,5),1)):
+    a,*t=spin_sums(b,p,z)
+    if phase<0:assert a[1]<sum(w[0]for w in t)
+    else:assert a[0]>sum(w[1]for w in t)
+    r=Q(1)
+    for k in range(6 if q==9 else 2):r=transfer(tree,z,r)[int(phase>0)]
+    assert transition(z,r,q)*phase>0
+    print(q,z,'both spin sum and recurrence have sign',phase,'width',max(v for v,m in p).bit_length()-1)
+PY
+9 7/10 both spin sum and recurrence have sign -1 width 4
+9 3/5 both spin sum and recurrence have sign 1 width 4
+11 7/10 both spin sum and recurrence have sign -1 width 4
+11 3/5 both spin sum and recurrence have sign 1 width 4
+Exit 0 2026-12-17 16:29:31 UTC

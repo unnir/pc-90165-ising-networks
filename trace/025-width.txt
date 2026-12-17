@@ -1,0 +1,14 @@
+2026-12-17 15:58:44 UTC
+cd work/ising
+sed -i '' 's/seq\[k\]=v;rank\[v\]=++k;/if(k==0)op=1;seq[k]=v;rank[v]=++k;/' order.cpp
+clang++ -O3 -std=c++20 order.cpp -o ../../tmp/order
+python3.12 -BS ord.py templ11 q11b 900 1350 3434
+python3.12 -BS ord.py templ11 q11c 1800 3000 4881
+python3.12 -BS ord.py q9n4 q9n4b 800 2 1816
+n 414 work 2.39378e+07 visits 1.9834e+06 max 15 mem 6.9509e+07 cost 3.8528e+09
+verify (23937991, 1983419, 32768, 858)
+n 414 work 2.35905e+07 visits 1.96404e+06 max 15 mem 6.9509e+07 cost 3.78455e+09
+verify (23590675, 1964055, 32768, 858)
+n 164 work 4.10267e+06 visits 857803 max 15 mem 1.32239e+07 cost 3.55184e+08
+verify (4103691, 858059, 32768, 269)
+Exit 0 2026-12-17 15:58:47 UTC

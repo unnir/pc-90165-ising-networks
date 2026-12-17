@@ -1,0 +1,9 @@
+2026-12-17 15:58:53 UTC
+cd work/ising
+
+python3.12 -BS ../../inputs/ising/verifier/check.py q11o --work-limit 45000000 --seconds 900 > q11o/check.txt
+code=$?
+python3.12 -IS -c 'import json; d=json.load(open("q11o/check.txt"));print(d.get("theta_decimal_interval"),d.get("status"),d.get("valid"),d.get("reason"),d.get("polynomial_computation"),d.get("work_used"))'
+exit $code
+['5.04622735236013704482', '5.04622735236013704483'] target_met True None {'algorithm': 'degree-one/two elimination and frontier parity dynamic programming', 'virtual_edges': 1242, 'eliminated_vertices': 0, 'state_visits': 1754603, 'peak_states': 32768} 20397559
+Exit 0 2026-12-17 16:00:06 UTC

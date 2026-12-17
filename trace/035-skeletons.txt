@@ -1,0 +1,9 @@
+2026-12-17 16:07:59 UTC
+cd work/ising; python3.12 -IS skeleton.py 6
+1 maps 1 cores 1
+2 maps 3 cores 2
+3 maps 8 cores 6
+4 maps 34 cores 18
+5 maps 161 cores 56
+6 maps 928 cores 235
+Exit 0 2026-12-17 16:08:04 UTC

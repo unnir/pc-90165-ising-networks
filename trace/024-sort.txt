@@ -1,0 +1,13 @@
+2026-12-17 15:58:24 UTC
+cd work/ising
+clang++ -O3 -Wall -std=c++20 order.cpp -o ../../tmp/order || exit
+python3.12 -BS ord.py q9n4 q9n4o 80 150
+python3.12 -BS ord.py 11 experiments/e11.tree 33710,33710 templ11 q11o 130 200
+tail -n1 experiments/log11
+n 164 work 3.42294e+06 visits 764078 max 15 mem 1.03088e+07 cost 2.96473e+08
+verify (6845979, 1528187, 65536, 221)
+n 414 work 1.10339e+07 visits 877294 max 14 mem 3.47545e+07 cost 1.80216e+09
+degree budget 11 vertices 414 edges 1242 degrees [(3, 113), (4, 92), (5, 28), (6, 52), (7, 14), (8, 2), (9, 12), (10, 8), (11, 93)]
+verify (22067879, 1754603, 32768, 858)
+1200 106524 150=0.309480 200=0.313220 250=0.315981 q11 first=194 N=290 val=0.317395730
+Exit 0 2026-12-17 15:58:26 UTC

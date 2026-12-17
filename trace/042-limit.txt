@@ -1,0 +1,9 @@
+2026-12-17 16:15:09 UTC
+cd release; python3.12 -BS bounds.py
+q=9  template=4  holes=3  depth=22  V=62762119220
+  theta at this depth and the limiting theta both lie in (4.49475020323, 4.49475020324)
+  lower test, invariant and upper test, rounded down in units of 10^-18 443097 124298 360952
+q=11  template=278  holes=41  depth=6  V=66026448940
+  theta at this depth and the limiting theta both lie in (5.05027528983, 5.05027528984)
+  lower test, invariant and upper test, rounded down in units of 10^-18 1060146 67641 125719
+Exit 0 2026-12-17 16:15:09 UTC

@@ -1,0 +1,18 @@
+2026-12-17 15:54:06 UTC
+cd work/ising; python3.12 -BS - <<'PY'
+from assess import *
+g=json.load(open("q9n4/network.json"))
+n=len(g["vertices"])
+z=min((eval_order(g,[i]+[j for j in range(n)if j!=i]),i) for i in range(4,58))
+print(z)
+i=z[1];r=mapping(g,[i]+[j for j in range(n) if j!=i])
+import pathlib
+p=pathlib.Path('n4alt');p.mkdir(exist_ok=True)
+(p/'network.json').write_text(json.dumps(r,separators=(',',':'))+'\n')
+PY
+python3.12 -BS ../../inputs/ising/verifier/check.py n4alt >n4alt/check.txt; code=$?
+python3.12 -IS -c 'import json; d=json.load(open("n4alt/check.txt"));print(d.get("theta_decimal_interval"),d.get("status"),d.get("valid"),d.get("reason"),d.get("work_used"))'
+exit $code
+((5824787, 2167195, 65536, 53), 5)
+None inconclusive None arithmetic work or elapsed-time budget exhausted None
+Exit 2 2026-12-17 15:54:19 UTC

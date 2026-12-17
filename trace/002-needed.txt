@@ -1,0 +1,32 @@
+2026-12-17 15:42:55 UTC
+cd work/ising
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --offline --no-project --python 3.12 --with numpy --with scipy python -B - <<'PY'
+from trimer import *
+for q,T in [(8,4.235431),(9,4.49),(10,4.85773),(11,5.0462)]:
+ b=1/T
+ s=star(b)
+ def need(t):
+  l,h=0,3
+  for _ in range(60):
+   m=(l+h)/2
+   if ring(b,m)>t:h=m
+   else:l=m
+  return h
+ def u(x):return (exp(4*(b+x))-1)/(exp(4*(b+x))+3)
+ a=u(0)
+ for alt in [[0,0],[s,0],[0,'third'],['third','third'],['third',s],[s,s]]:
+  if 2+sum(2 if i=='third' else int(i>0) for i in alt)!=q-6:continue
+  l,h=0,1
+  for _ in range(45):
+   m=(l+h)/2
+   w=[u(m)]+[u(m if t=='third' else t) for t in alt]
+   if 3*sum(w[i-1]*w[i]for i in range(3))>1:h=m
+   else:l=m
+  print(q,alt,'need ring',l,'inner',need(l),'s',s)
+PY
+8 [0, 0] need ring 0.1269011564504865 inner 0.23707149712423084 s 0.051174345662616166
+9 [0.045937236262896405, 0] need ring 0.11688589722720621 inner 0.2676878907227123 s 0.045937236262896405
+10 [0, 'third'] need ring 0.10679843469139882 inner 0.33429539779139933 s 0.03966026147490249
+10 [0.03966026147490249, 0.03966026147490249] need ring 0.1331038922546952 inner 1.0446350054783966 s 0.03966026147490249
+11 ['third', 0.03692190685252623] need ring 0.097451887479167 inner 0.31279733912314317 s 0.03692190685252623
+Exit 0 2026-12-17 15:42:55 UTC

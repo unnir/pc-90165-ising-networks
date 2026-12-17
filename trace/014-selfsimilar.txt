@@ -1,0 +1,28 @@
+2026-12-17 15:53:24 UTC
+cd work/ising
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --offline --no-project --python 3.12 --with numpy --with scipy python -B - <<'PY'
+from trimer import *
+t,ff=all_terms(3,1,1)
+def f(b,n):
+ x=0.
+ for _ in range(n):x=ring(b,star(b,2*x)+x)
+ return ev(np.exp(t*b+x*ff[0]+star(b)*ff[2]))
+for n in [1,2,3,4,5,6,7,9,16,30]:
+ l,h=4.,5.
+ for _ in range(52):
+  w=(h+l)/2
+  if f(1/w,n)>0:l=w
+  else:h=w
+ print(n,2*3**n+2,l)
+PY
+1 8 4.368339722562785
+2 20 4.466148082066421
+3 56 4.4882310861788755
+4 164 4.493263391620391
+5 488 4.49441118481769
+6 1460 4.494672913009641
+7 4376 4.494732583456772
+9 39368 4.4947492875768065
+16 86093444 4.494750203205677
+30 411782264189300 4.494750203234971
+Exit 0 2026-12-17 15:53:24 UTC

@@ -1,0 +1,12 @@
+2026-12-17 15:48:41 UTC
+cd work/ising
+python3.12 -IS construct.py 9 d9b.dat trial9 || exit 3
+python3.12 -BS ../../inputs/ising/verifier/check.py trial9  > trial9/check.txt
+code=$?
+python3.12 -IS -c 'import json; d=json.load(open("trial9/check.txt"));print(list(d));print(str(d)[:380]);print(d.get("theta_decimal_interval"),d.get("status"),d.get("valid"),d.get("reason"))'
+exit $code
+degree budget 9 vertices 68 edges 204 degrees [(3, 18), (4, 11), (5, 6), (6, 4), (7, 1), (8, 3), (9, 25)]
+['status', 'valid', 'q_budget', 'actual_max_degree', 'vertex_orbits', 'edge_orbits', 'face_orbits', 'faces', 'polynomial_computation', 'critical_polynomial', 'critical_weight_interval', 'theta_interval', 'theta_decimal_interval', 'work_used', 'admissible', 'critical_temperature_verified', 'benchmark_id', 'benchmark_sha256', 'research_target_met', 'reference_comparisons', 'benchmark_status', 'exceeds_all_published_references', 'exceeds_all_internal_references', 'minimum_margin_theta', 'required_theta_lower_bound']
+{'status': 'target_met', 'valid': True, 'q_budget': 9, 'actual_max_degree': 9, 'vertex_orbits': 68, 'edge_orbits': 204, 'face_orbits': 136, 'faces': [{'darts': [0, 21, 18], 'twice_area': '1/27', 'winding': [0, 0]}, {'darts': [1, 9, 17], 'twice_area': '1/3', 'winding': [0, 0]}, {'darts': [2, 25, 22], 'twice_area': '1/27', 'winding': [0, 0]}, {'darts': [3, 11, 13], 'twice_area':
+['4.49104535138761296073', '4.49104535138761296074'] target_met True None
+Exit 0 2026-12-17 15:48:56 UTC

@@ -1,0 +1,5 @@
+2026-12-17 16:13:48 UTC
+cd release; python3.12 -IS build.py ../tmp/reconstructed && cmp submission/network.json ../tmp/reconstructed/submission/network.json && cmp q9/submission/network.json ../tmp/reconstructed/q9/submission/network.json
+q=11  V=560  E=1680
+q=9  V=164  E=492
+Exit 0 2026-12-17 16:13:48 UTC

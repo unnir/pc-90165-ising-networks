@@ -1,0 +1,28 @@
+2026-12-17 16:29:54 UTC
+cd release; python3.12 -IS replay.py
+q=11  V=560  E=1680
+q=9  V=164  E=492
+q=9  scalar transfer agrees at both certified critical-weight endpoints
+  also depth=6  V=1460  theta > 4.4946
+q=9  template=4  holes=3  depth=22  V=62762119220
+  theta at this depth and the limiting theta both lie in (4.49475020323, 4.49475020324)
+  lower test, invariant and upper test, rounded down in units of 10^-18 443097 124298 360952
+q=11  scalar transfer agrees at both certified critical-weight endpoints
+  also depth=2  V=23356  theta > 5.05
+q=11  template=278  holes=41  depth=6  V=66026448940
+  theta at this depth and the limiting theta both lie in (5.05027528983, 5.05027528984)
+  lower test, invariant and upper test, rounded down in units of 10^-18 1060146 67641 125719
+q=9  V=1460  E=4380  z=0.640839  theta > 4.4946
+  (Z00-Z01-Z10-Z11)/Z00 >= 32189603 x 10^-12
+q=11  V=23356  E=70068  z=0.672981  theta > 5.05
+  (Z00-Z01-Z10-Z11)/Z00 >= 144293707 x 10^-12
+q=9  V=164  E=492
+All 411 stored coefficients match. All higher coefficients vanish.
+Opposite exact signs at the root bracket. Confirmed theta in [4.49326339162039145082, 4.49326339162039145083].
+Surplus over the stronger reference plus 1/50 exceeds 0.008299399808.
+q=11  V=560  E=1680
+All 1491 stored coefficients match. All higher coefficients vanish.
+Opposite exact signs at the root bracket. Confirmed theta in [5.04865344245013225578, 5.04865344245013225579].
+Surplus over the stronger reference plus 1/10 exceeds 0.002456313058.
+Offline tests passed. Use --task PATH or --fetch for the external checker.
+Exit 0 2026-12-17 16:30:18 UTC

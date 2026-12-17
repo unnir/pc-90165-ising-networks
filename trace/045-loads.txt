@@ -1,0 +1,34 @@
+2026-12-17 16:18:36 UTC
+cd release; python3.12 -BS - <<'PY'
+from build import *
+def info(t):
+    if not t:return (0,(0,0,0),0)
+    edges,faces = parts(t)
+    degrees = Counter(k for e in edges for k in e)
+    n,m = (1 if len(t)==3 else 3),0
+    for face,child in zip(faces,t):
+        size,cost,inner=info(child)
+        n+=size;m=max(m,inner)
+        for i,j in zip(face,cost):degrees[i]+=j
+    return n,tuple(degrees[i]for i in range(3)),max([m]+[degrees[i]for i in degrees if i>=3])
+for v in [G_WORD,H_WORD,D_WORD]:print(v,info(ternary(v)))
+y=degree_eleven();w=y[6]
+for p in (*w,w,y,degree_nine(4)):
+ print(info(p))
+for q,name in [(9,'q9/submission'),(11,'submission')]:
+ d=json.loads((HERE/name/'network.json').read_text())
+ D=Counter(e[k]for e in d['edges']for k in ('u','v'))
+ print(q,sorted(Counter(D.values()).items()))
+PY
+ad68780241570098412ac1219302610 (41, (1, 3, 4), 11)
+ad6b01c430881d5e0014248c57c0000 (41, (1, 2, 4), 11)
+2ab1813025a1603090 (23, (1, 3, 3), 11)
+(108, (3, 3, 2), 11)
+(83, (3, 3, 3), 11)
+(83, (3, 3, 3), 11)
+(275, (7, 7, 7), 11)
+(278, (2, 2, 2), 11)
+(160, (2, 2, 2), 9)
+9 [(3, 28), (5, 81), (9, 55)]
+11 [(3, 147), (4, 166), (5, 42), (6, 18), (8, 26), (9, 18), (10, 6), (11, 137)]
+Exit 0 2026-12-17 16:18:36 UTC

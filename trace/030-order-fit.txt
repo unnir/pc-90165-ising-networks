@@ -1,0 +1,18 @@
+2026-12-17 16:04:00 UTC
+cd work/ising; python3.12 -BS - <<'PY' >experiments/n11f
+from costorder import *
+q=11
+L,D=readlib('experiments/f11.tree')
+for p in candidates(L,q):
+ if p.n<145 or p.n>336:continue
+ g=make(q,[p.i,p.i,-1],L)
+ data=dict(vertices=g.v,edges=g.e)
+ s=run(data,40,120,339)
+ print('f11',p.i,p.n,round(snr(p),9),*s,flush=True)
+PY
+sort -nk5 experiments/n11f | head -2; tail -2 experiments/n11f
+f11 415 154 0.309821134 5404980.0 560943.0 13.0 12091600.0 746056000.0
+f11 411 155 0.309906141 5443360.0 575063.0 13.0 12173400.0 745522000.0
+f11 1778 331 0.31933029 194824000.0 8853430.0 17.0 578653000.0 47779000000.0
+f11 1203 334 0.319400345 253019000.0 11896200.0 17.0 623256000.0 61239700000.0
+Exit 0 2026-12-17 16:04:04 UTC

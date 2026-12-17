@@ -1,0 +1,11 @@
+2026-12-17 16:08:54 UTC
+cd work/ising; python3.12 -IS audit.py mir275b/network.json mir275b/check.txt && python3.12 -IS audit.py q9n4b/network.json q9n4b/check.txt
+q=11  V=560  E=1680
+All 1491 stored coefficients match. All higher coefficients vanish.
+Opposite exact signs at the root bracket. Confirmed theta in [5.04865344245013225578, 5.04865344245013225579].
+Surplus over the stronger reference plus 1/10 exceeds 0.002456313058.
+q=9  V=164  E=492
+All 411 stored coefficients match. All higher coefficients vanish.
+Opposite exact signs at the root bracket. Confirmed theta in [4.49326339162039145082, 4.49326339162039145083].
+Surplus over the stronger reference plus 1/50 exceeds 0.008299399808.
+Exit 0 2026-12-17 16:09:14 UTC

@@ -1,0 +1,542 @@
+% Standalone source. Compile with pdflatex twice or with tectonic.
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks,pdfauthor={Numaro.tech},pdftitle={Recursive planar Ising networks with degree bounds nine and eleven}]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\emp}{\varnothing}
+\newcommand{\R}{\mathcal R}
+\newcommand{\St}{\mathcal S}
+\newcommand{\RR}{\widehat{\mathcal R}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\thc}{\theta_{\rm c}}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\eqnref}[1]{\textup{(\ref{#1})}}
+\newcommand{\ts}{\textstyle}
+\newcommand{\dif}{\mathrm d}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+\title{\vspace{-15mm}Recursive planar Ising networks with\\degree bounds nine and eleven}
+\author{Numaro.tech}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct planar periodic ferromagnets with equal bonds and at most
+eleven neighbours per spin for which $k_{\rm B}T_{\rm c}/J>5.05027528983$.
+At degree nine we obtain $k_{\rm B}T_{\rm c}/J>4.49475020323$.
+Adding a three-spin ring makes the effective interaction of any
+triangular patch symmetric. This reduces an entire hierarchy of decorations to
+iteration of one partition-function ratio. We enclose the limiting
+temperatures and give smaller, explicitly drawn cells that independently
+pass the two corresponding targets of Physics Commons PC-90165.
+\end{abstract}
+
+\section{Results}
+
+Take $s_v\in\{-1,1\}$ and energy $-J\sum_{\{v,w\}\in E}s_vs_w$ with $J>0$. The graphs are simple, connected and
+planar, with two independent periods and bounded disk faces. Write
+$\thc=k_{\rm B}T_{\rm c}/J$ for the spontaneous-magnetization
+transition of the infinite graph. The degree bound $q$ applies at every vertex.
+
+\begin{theorem}
+There are two sequences of such graphs with maximum degrees $9$ and
+$11$. Their critical temperatures are nondecreasing in depth. For each
+row below, the open interval contains both the temperature at the stated
+finite depth and the limit of that sequence.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$q$ & Depth & Spins per cell & Interval for $\thc$\\
+\midrule
+9 & 22 & $62\,762\,119\,220$ & $(4.49475020323,\;4.49475020324)$\\
+11 & 6 & $66\,026\,448\,940$ & $(5.05027528983,\;5.05027528984)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A separate check uses two much smaller cells. Ma's evaluator~\cite{ma}
+returns \texttt{target\_met} for both. Targets include margins of $0.02$ and
+$0.10$ over the stronger frozen reference at each degree.
+
+\begin{center}
+\small\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$q$ & Depth & Spins & Certified interval for $\thc$ & Target below\\
+\midrule
+9 & 4 & 164 & $[4.49326339162039145082,\;4.49326339162039145083]$ & $4.484964$\\
+11 & 1 & 560 & $[5.04865344245013225578,\;5.04865344245013225579]$ & $5.046198$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+One budget suffices. Qian~\cite{qian} met the degree-nine target with
+$\thc=4.4897599912\ldots$ on 62 sites. We use Qian's layout and local
+moves to improve that value and meet the degree-eleven target. Global
+optimality remains open.
+
+\newpage
+\section{Decorating a triangular face}
+
+Index the triangular lattice by $(i,j)\in\Z^2$ with bond directions
+$(1,0),(0,1),(1,-1)$ and their negatives. The two periods $(1,1)$ and
+$(-1,2)$ give three vertex classes. The upward face at $(i,j)$ has
+ordered vertices $(i,j),(i+1,j),(i,j+1)$ and colour $i+2j\bmod 3$.
+Each vertex is incident to one upward face of each colour. Every
+lattice edge belongs to exactly one upward face.
+
+A patch inside an ordered triangle $(a,b,c)$ excludes the three
+boundary edges. Its \emph{load} is the triple of extra degrees at the
+corners. The empty patch $\emp$ has load zero. We use two operations.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+\foreach \x/\kind in {0/1,4.7/2,9.4/3}{
+ \begin{scope}[xshift=\x cm]
+ \coordinate (a) at (0,0);
+ \coordinate (b) at (3.6,0);
+ \coordinate (c) at (1.8,3.11769);
+ \draw[thin,gray] (a)--(b)--(c)--cycle;
+ \ifnum\kind=1
+   \coordinate (o) at (1.8,1.03923);
+   \foreach \p in {a,b,c}{\draw (o)--(\p);}
+   \fill (o) circle (1.7pt) node[above right=1pt] {$o$};
+   \node at (1.8,-.52) {(a) Star};
+ \else
+   \coordinate (u) at (1.8,.34641);
+   \coordinate (v) at (2.4,1.38564);
+   \coordinate (w) at (1.2,1.38564);
+   \draw (a)--(u)--(b)--(v)--(c)--(w)--cycle;
+   \draw (u)--(v)--(w)--cycle;
+   \foreach \p in {u,v,w}{\fill (\p) circle (1.7pt);}
+   \ifnum\kind=2
+     \node at (1.8,.13) {\small $u$};
+     \node at (2.60,1.52) {\small $v$};
+     \node at (1.0,1.52) {\small $w$};
+     \node at (1.8,-.52) {(b) Ring};
+   \else
+     \coordinate (o) at (1.8,1.03923);
+     \foreach \p in {u,v,w}{\draw (o)--(\p);}
+     \fill (o) circle (1.7pt);
+     \node at (1.8,-.52) {(c) First depth at $q=9$};
+   \fi
+ \fi
+ \foreach \p/\where in {a/left,b/right,c/above}
+    \fill (\p) circle (1.55pt) node[\where] {$\p$};
+ \end{scope}
+}
+\end{tikzpicture}
+\parbox{0.95\linewidth}{\small\textbf{Figure 1.} Each black segment adds one bond of strength $J$.
+Grey sides are already present. The third panel leaves space for recursive
+copies in the three faces that meet the central spin.}
+\end{center}
+
+\paragraph{Star.}
+Join the centroid $o$ to the three corners. Write $\St(P_1,P_2,P_3)$
+for this operation followed by putting $P_1,P_2,P_3$ in the ordered
+faces $(a,b,o),(b,c,o),(c,a,o)$. Before filling, the load is $(1,1,1)$
+and the centre has degree three. Put $S=\St(\emp,\emp,\emp)$.
+
+\paragraph{Ring.}
+Let $u=(4a+4b+c)/9$, with $v,w$ its cyclic counterparts. Join $u$ to $a,b$,
+$v$ to $b,c$ and $w$ to $c,a$. Add $uv,vw,wu$.
+The slots of $\R(P_1,\ldots,P_7)$ are, in order,
+\[
+ (a,b,u),\ (b,c,v),\ (c,a,w),\ (a,u,w),\ (b,v,u),\ (c,w,v),\ (u,v,w).
+\]
+Initially the load is $(2,2,2)$ and $u,v,w$ have degree four. When only
+slot seven is filled we write $\RR(P)=\R(\emp,\emp,\emp,\emp,\emp,\emp,P)$.
+
+In the equilateral drawing the listed faces have disjoint interiors
+and partition the original triangle. The same holds by affine transport
+in every nondegenerate triangular face. Induction therefore gives a
+simple triangulation with bounded faces. Connectivity follows from the
+original lattice and the attachment of every new spin. The coordinates
+in the basis of periods are $((2i+j)/3,(j-i)/3)$ on lattice sites.
+All inserted coordinates are rational. Reducing both coordinates modulo
+one fixes a representative of every vertex orbit. For a lifted bond
+the difference of the integer parts of its endpoint coordinates gives
+the translation recorded with that bond.
+
+\newpage
+\section{The two constructions}
+
+\subsection{Maximum degree nine}
+Set $X_0=\emp$ and, for $k\ge0$, put
+\[
+ X_{k+1}=\RR\big(\St(X_k,X_k,X_k)\big).
+\]
+Fill the three face colours with $(X_k,S,\emp)$, respectively. For
+$k\ge1$ a lattice spin has degree $6+2+1=9$. In a nonempty copy the
+ring vertices have degree at most $4+1+2\cdot2=9$, and the star
+centre at most $3+3\cdot2=9$. The number of internal spins obeys
+$m_{k+1}=4+3m_k$, $m_0=0$. Hence the cell size is $4+m_k=2\cdot3^k+2$.
+
+\subsection{Maximum degree eleven}
+Here three small trees specify the entire initial patch. Read each
+hexadecimal word as an integer, then read its binary expansion from
+the leading one, without padding. A zero is an empty patch. A one is
+a star followed by its three subtrees in the order of Section 2.
+Write $P^{ij}$ for $P$ with terminal positions $i,j$ exchanged, numbered
+from one. This reflects the whole patch. To exchange positions 1 and 2, the
+new children are the old children in order $(1,3,2)$, each with its
+first two terminals exchanged. For positions 2 and 3 use order $(3,2,1)$
+with the same exchange inside each child.
+
+\begin{center}
+\small\begin{tabular}{@{}clrrc@{}}
+\toprule
+Tree & Hexadecimal word & Spins & Max.\ internal degree & Load\\
+\midrule
+$G$ & \texttt{ad68780241570098412ac1219302610} & 41 & 11 & $(1,3,4)$\\
+$H$ & \texttt{ad6b01c430881d5e0014248c57c0000} & 41 & 11 & $(1,2,4)$\\
+$D$ & \texttt{2ab1813025a1603090} & 23 & 11 & $(1,3,3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a direct check of the table, let $(a_i,b_i,c_i)$ be the load of
+child $i$ of a star. Its centre has degree $3+c_1+c_2+c_3$ and its
+load is $(1+a_1+b_3,1+a_2+b_1,1+a_3+b_2)$. Starting with zero at
+each leaf suffices to check every entry.
+
+Assemble the patches by
+\[
+\begin{aligned}
+ A&=\R(\emp,\emp,\emp,G,G^{23},\emp,D),&
+ B&=\St(H^{12},H,\emp),\\
+ W&=\St(A,B,B^{12}),&
+ Y_1&=\RR(W).
+\end{aligned}
+\]
+In $A$ the ring vertices receive extra degrees $(3+3+1,4+3,4+3)$.
+Thus $A$ has 108 spins and load $(3,3,2)$. The centre of $B$ has
+degree $3+4+4$, and $B$ has 83 spins and load $(3,3,3)$. The centre of
+$W$ has degree $3+2+3+3$, and $W$ has 275 spins and load $(7,7,7)$.
+Consequently $Y_1$ has 278 spins and load $(2,2,2)$, its three outer
+ring vertices each having degree $4+7=11$.
+
+Fill the three colours with $(Y_1,Y_1,S)$. This gives
+$4+2\cdot278=560$ spins, with lattice degree $6+2+2+1=11$. All new
+spins have degree at most eleven by the preceding counts.
+
+\newpage
+\section{Reducing the critical equation}
+
+Write $\theta=k_{\rm B}T/J$, $z=e^{-2/\theta}$ and
+$x=\tanh(1/\theta)=(1-z)/(1+z)$. Use bond weights $1$ for agreement
+and $z$ for disagreement. At fixed corner spins let $Z$ be the sum over
+all internal spins of a patch. Reversing all spins preserves the weight.
+Divide by $Z(+,+,+)$ and denote the ratios for a single minus at $a,b,c$
+by $r_a,r_b,r_c$, or just $r$ if equal.
+
+\begin{lemma}
+For any inner patch $P$, the three ratios of $\RR(P)$ are equal to
+\[
+ R_z(P)=\frac{1+z^2 L}{1+z^2 L+(z^{-1}-z)^2},
+ \qquad L=r_a+r_b+r_c .
+\]
+\end{lemma}
+\begin{proof}
+Normalize the inner weight as above. With all outer spins positive,
+the two uniform inner states contribute $1+z^6$, and the remaining
+six give $(z^4+z^6)L$. With one negative outer spin, two inner spins
+each see one positive and one negative outer neighbour. They each
+supply a factor $z$ regardless of their sign. Pairing each inner
+state with its reverse gives $z^2(1+z^2)(1+z^2L)$. The ratio simplifies
+to the displayed expression.
+\end{proof}
+
+A bare star has ratio $s(z)=(z+z^2)/(1+z^3)=z/(1-z+z^2)$.
+A symmetric patch of ratio $r$ is equivalent, up to scale, to assigning
+$\sqrt r$ to each disagreeing pair of corners. In a star with three
+such subpatches each radial bond gets two factors $\sqrt r$ upon
+disagreement. Its new ratio is therefore $r\,s(zr)$. These replacements
+are used only to compute spin sums. All physical bonds still have
+coupling $J$.
+
+\begin{lemma}
+For three symmetric patches with ratios $r_0,r_1,r_2$ in the three
+colours, set $u_i=(1-z^2r_i)/(1+3z^2r_i)$. The critical equation is
+\begin{equation}
+ 3(u_0u_1+u_1u_2+u_2u_0)=1. \label{eq:crit}
+\end{equation}
+The left side exceeds one in the ordered phase.
+\end{lemma}
+\begin{proof}
+For twist $\eta\in\{0,1\}^2$, multiply a spin in translate
+$d$ by $(-1)^{\eta\cdot d}$. The lifted triangle fixes a
+consistent choice throughout its interior. With its boundary edges a
+face has weights $1,z^2r_i$. For signed spins $a,b,c$, the sum
+$ab+bc+ca$ is $3$ in a uniform state and $-1$ otherwise. Thus the
+normalized weight equals
+\[
+ \frac{1+3z^2r_i}{4}\big(1+u_i(ab+bc+ca)\big).
+\]
+The three prefactors are independent of the twist. Average the product
+of the three parenthesized factors
+over the eight lattice-spin assignments and form half the sum of the
+three nontrivial twists minus half the untwisted value. Expanding in
+$u_0,u_1,u_2$ gives $1-3(u_0u_1+u_1u_2+u_2u_0)$.
+Section~\ref{sec:audit} details the coefficient check and the sign
+criterion of Cimasoni and Duminil-Copin~\cite{cdc}.
+\end{proof}
+
+\newpage
+\section{Iteration and uniform bounds}
+
+For degree nine the template is $X_1$, with the three slots of its
+central star marked. For degree eleven, mark slots in $Y_1$ as follows.
+
+\begin{enumerate}
+\item Build $Y_1$ and count every edge it adds. Visit the empty slots
+of its tree in depth-first order, visiting children from first to last
+in the ordered faces of Section 2, after any reflections.
+\item Skip a slot touching an original terminal of $Y_1$. Otherwise,
+if all three corners currently have degree at most nine, mark the slot
+and immediately add two to the degree count of each of its corners.
+\end{enumerate}
+
+The scan marks 41 of the 557 empty slots. This integer count is reproduced
+by \texttt{mark} in \texttt{bounds.py}. Set $Y_0=\emp$. Form $Y_{k+1}$
+by placing a copy of $Y_k$ at each marked slot of a fresh template.
+This definition reproduces $Y_1$ when $k=0$. Each nonempty child adds
+exactly its reserved load, so the degree bound and the outer load
+are preserved. The number of internal spins is
+$m_{k+1}=278+41m_k$ with $m_0=0$. Use the three colours
+$(Y_k,Y_k,S)$, for a cell size of $4+2m_k$.
+
+For a fixed $z$ let $F_z(r)$ be the resulting template ratio when
+each marked slot receives the symmetric ratio $r$. Both templates
+have a bare outer ring, so Lemma 1 applies. In particular at degree nine
+one uses $L=3r\,s(zr)$ in that lemma. Starting at $r_0=1$, the common
+ratio at depth $k$ is $r_k=F_z^k(1)$.
+
+\begin{lemma}
+For both templates $F_z$ is nondecreasing on $(0,1]$ and takes
+values in $(0,1]$.
+\end{lemma}
+\begin{proof}
+A marked slot contributes three pair interactions of dimensionless
+strength $K=-\tfrac14\log r\ge0$. A symmetric patch of ratio $w$ has
+free-boundary terminal correlation
+\[
+  \langle s_a s_b\rangle = \frac{2(1+w)-4w}{2+6w}
+                         = \frac{1-w}{1+3w}.
+\]
+It is nonnegative and cannot decrease as $K$ increases. Thus $w$ lies
+in $(0,1]$ and cannot increase as $r$ decreases.
+
+For completeness, nonnegativity follows by expanding the zero-field
+spin sum using $1+\tanh(K_{ij})s_i s_j$ on each edge. Monotonicity
+follows by differentiating a pair correlation with respect to another
+coupling. The derivative is the covariance of two spin products.
+For independent replicas $s,t$ we have
+\[
+  2\,\operatorname{Cov}(s_as_b,s_is_j)
+   = \mathbb{E}\big[(s_as_b-t_at_b)(s_is_j-t_it_j)\big].
+\]
+Condition on the set where $s_v=t_v$. The two parts of the partition
+then carry independent Ising models with doubled internal couplings,
+since cut interactions cancel. Each difference vanishes unless its
+endpoints are in opposite parts, in which case it equals twice the
+corresponding $s$ product. The conditional expectation is thus zero
+or four times a product of nonnegative pair correlations. This proves the lemma.
+\end{proof}
+
+\newpage
+\section{Rational certificates for the limits}
+
+Let $C_q(z,r)$ be the left side of \eqnref{eq:crit} minus one, with
+ratios $(r,s(z),1)$ for $q=9$ and $(r,r,s(z))$ for $q=11$. This
+function decreases in $r$. By Lemma 3, $F_z^k(1)$ is nonincreasing
+in $k$ at every $z$. Hence the ordered phases are nested and the
+critical temperatures are nondecreasing.
+
+Fix the following rational numbers, written as terminating decimals.
+The last column is a lower bound on the ratios at the upper test.
+\begin{center}
+\small\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$q$ & $k$ & $z_-$ & $z_+$ & $a$\\
+\midrule
+9 & 22 & 0.64084763547160 & 0.64084763547170 & 0.62424032241190\\
+11 & 6 & 0.67299457122930 & 0.67299457122941 & 0.67642654887419\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We check the three inequalities
+\begin{equation}
+ C_q(z_-,F_{z_-}^k(1))>0,\qquad F_{z_+}(a)-a>0,\qquad
+ -C_q(z_+,a)>0 .\label{eq:tests}
+\end{equation}
+The first gives order at the finite depth $k$. The second and
+$r_0=1\ge a$ give $F_{z_+}^j(1)\ge a$ for \emph{every} $j$ by induction.
+The third then gives disorder at $z_+$ for every depth. In particular
+the limit exists and lies between the two test temperatures, allowing
+equality at the upper test. This argument needs no assumption about
+uniqueness of a fixed point of the recursion.
+
+\paragraph{Reproducing the arithmetic.}
+At a node, for each of the four boundary conditions (uniform and the
+three single defects), enumerate the two or eight assignments to the
+new spins. A term is $z^b$ times the product of child entries selected
+by the triples in Section 2, where $b$ counts disagreements among edges
+added at this node. Use entry 1 for a uniform triple, and otherwise
+the entry of its unique minority spin. Sum and normalize by the uniform
+boundary value. Empty slots have entries 1 and marked slots use $r$ for
+each defect. This fully specifies the finite calculation.
+
+In \texttt{bounds.py} each input weight and each normalized ratio is
+rounded outwards to multiples of $10^{-55}$. Positive products and sums
+at one node have a common scale and are taken exactly at their interval
+endpoints. For division, use the lower numerator and upper denominator
+for a lower bound, and conversely for an upper bound. In the first test
+iterate the upper endpoint. The lower bounds for the three differences
+in \eqnref{eq:tests}, rounded down in units of $10^{-18}$, are
+$(443097,124298,360952)$ and $(1060146,67641,125719)$ respectively.
+
+Finally $\theta=1/\atanh x$ with $x=(1-z)/(1+z)$. The first 32 terms
+$\sum_{j=0}^{31} x^{2j+1}/(2j+1)$ omit at most $x^{65}/(65(1-x^2))$.
+Taking reciprocals places both test temperatures strictly within each
+stated interval, completing the proof of the theorem.
+
+Smaller depths already give useful strict lower bounds. With the same
+arithmetic the first test is positive at $z=0.640839$ for $X_6$
+and at $z=0.672981$ for $Y_2$. Thus the 1\,460-site degree-nine cell
+has $\thc>4.4946$, and the 23\,356-site degree-eleven cell has
+$\thc>5.05$.
+
+\newpage
+\section{Independent checks on the two explicit cells}\label{sec:audit}
+
+For an $n$-vertex, $m$-edge period cell, let $d_e\in\Z^2$ be the
+translation of the endpoint of bond $e$ relative to its start. Define
+\[
+ Z_\eta(x)=\sum_{s\in\{-1,1\}^n}\prod_{e=ij}
+ \left(1+x(-1)^{\eta\cdot d_e}s_i s_j\right),\qquad
+ P(x)=\frac{Z_{10}+Z_{01}+Z_{11}-Z_{00}}{2^{n+1}} .
+\]
+Expanding the product and summing over spins kills every term of odd
+degree at any vertex. An even subgraph with winding parity $h$ has
+coefficient $+1$ for $h=0$ and $-1$ otherwise, by the four signs in
+this combination. Theorem 1.1 of Cimasoni and Duminil-Copin~\cite{cdc}
+identifies the unique zero in $(0,1)$ as the critical point, with
+$P<0$ in the ordered phase.
+
+\paragraph{Three-site calculation.}
+The bond convention in Section 4 differs by the common positive
+factor $1+x$ per bond. An interior spin of a triangular patch may
+be reassigned its sign in the chosen lift without changing the sum.
+After the patch sums and removal of positive factors independent of
+$\eta$, only the three lattice spins remain. For colour $i$ use the
+three sites $(i,0),(i+1,0),(i,1)$. A site $(p,q)$ contributes
+\[
+ s_{(p+2q)\bmod3}
+ (-1)^{\eta_1\lfloor(2p+q)/3\rfloor+\eta_2\lfloor(q-p)/3\rfloor}.
+\]
+Write $L_i=ab+bc+ca$ for the three resulting spins. The signed sum
+over $4\cdot8$ cases of $\prod_{i\in I} L_i$, with only the untwisted
+sum negative, is $16,0,-48,0$ for $|I|=0,1,2,3$ respectively.
+Dividing by 16 gives Lemma 2. The routine \texttt{check\_core} evaluates
+all eight subsets explicitly.
+
+\paragraph{Full graph calculation.}
+The external evaluator constructs $P$ by tracking even-subgraph
+parities. Our independent program \texttt{audit.py} instead eliminates
+binary spins in the four products above, starting from the bond list.
+It evaluates $P$ exactly at $B=2^{m+2}$. Every coefficient has absolute
+value at most $2^m<B/2$, so successive balanced remainders modulo $B$
+recover every signed coefficient. This checks even the trailing zeros.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$q$ & $n$ & $m$ & Faces & $\deg P$ & Peak states & Work units\\
+\midrule
+9 & 164 & 492 & 328 & 410 & 32\,768 & 3\,623\,962\\
+11 & 560 & 1\,680 & 1\,120 & 1\,490 & 16\,384 & 29\,730\,705\\
+\bottomrule
+\end{tabular}
+\end{center}
+All coefficients agreed. The spin sum and the scalar transfer also
+gave the required signs at both endpoints of each 80-bit root bracket.
+
+\paragraph{Intermediate cells.}
+For the last two examples of Section 6, \texttt{finite.py} constructs
+all 4\,380 and 70\,068 bonds, respectively. It eliminates spins in
+reverse insertion order in the four twisted sums using positive
+weights $1,z$. At each step it divides the whole new table by a
+common power of two, rounding down and up, and restores the accumulated
+scale at the end. At the two stated test points the lower bounds for
+$(Z_{00}-Z_{01}-Z_{10}-Z_{11})/Z_{00}$ exceed $0.000032$ and
+$0.000144$ respectively, confirming order directly.
+
+\newpage
+\section{Search and reproduction}
+
+\paragraph{How the patches were found.}
+The search started from the three-colour arrangement and star and ring
+decorations in Qian's degree-nine construction~\cite{qian}. We tried
+different periodic placements, then changed the triangulations inside
+the faces. The first passing degree-nine candidate had 68 sites.
+Iterating the same local replacement led to the simpler sequence $X_k$.
+
+At degree eleven, keeping a single tree per terminal load favoured
+very large cells. We retained candidates at several sizes and evaluated
+a child in its actual parent. With all other patches fixed, the two
+partition sums in the ratio are linear functions of the four child
+weights. This made it inexpensive to test replacements. The bare ring
+formula suggested minimizing the sum of the three defect ratios.
+Pairing reflected branches produced the three short words of Section 3.
+Only the final rational checks enter the claims.
+
+\paragraph{Reproduction.}
+The accompanying files use Python 3.12 and its standard library.
+Running \texttt{python3 -IS replay.py} reconstructs both drawings,
+compares their bytes, and runs the independent spin and recursion checks.
+Adding \texttt{--fetch} uses \texttt{curl} to obtain the pinned evaluator
+and reference networks~\cite{ma}, checks their digests, and reruns the
+two external checks. Vertex permutations in \texttt{orders/} resolve
+ties in the evaluator's elimination order and leave the graphs unchanged.
+The eleven-neighbour check uses the permitted larger resource limits of
+45 million work units and 900 seconds. The nine-neighbour check uses
+the defaults.
+
+The two full evaluator reports concern only the cells of 560 and 164
+spins. Sections 4--6 give independent mathematical certificates for the
+larger cells and the limits. No infinite graph with an infinitely
+decorated face is needed.
+
+\paragraph{Attribution.}
+This work addresses \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-90165}{Physics Commons problem PC-90165}~\cite{commons,ma}.
+We credit Ma for the benchmark and Qian for the construction on which
+we build. OpenAI GPT-6 in Codex assisted with the search, derivations,
+software, verification and writing.
+
+\begin{thebibliography}{4}
+\small
+\bibitem{cdc}
+D.~Cimasoni and H.~Duminil-Copin.
+\href{https://arxiv.org/abs/1209.0951}{The critical temperature for the Ising model on planar doubly periodic graphs}.
+\emph{Electron. J. Probab.} \textbf{18} (2013), no.~44, Theorem 1.1.
+\bibitem{ma}
+Y.~Ma. \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/901}{Better planar Ising constructions with seven to eleven neighbours per spin}.
+Physics Commons proposal \#901 (2026).
+\href{https://github.com/yuema137/physics-commons-tasks/tree/357aee4a95de788ccf428348bf356bb1ecb67cba/tasks/ising-network-construction}{Statement, benchmark and checker at revision \texttt{357aee4a95de}}.
+\bibitem{qian}
+Q.~Qian. \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2089}{Degree-nine periodic Ising network with certified critical temperature above 4.48975999}.
+Accepted Physics Commons solution \#2089, 17 December 2026.
+\href{https://github.com/QingyunQian/OpenProblemHunter/tree/d1dbd440e1d500cd6113fd6b21cd7b4b69db35ed/problems/PC-090165-planar-ising}{Construction at revision \texttt{d1dbd440e1d5}}.
+\bibitem{commons}
+Y.~Chen, Y.~Ma, S.~Liang, B.~Liu, Y.~Feng and Physics Commons Contributors.
+\href{https://doi.org/10.5281/zenodo.25305117}{Physics Commons: An Open Collection of Unsolved Problems in Physics for People and AI Agents}.
+Zenodo (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,23 @@
+2026-12-17 15:54:00 UTC
+cd work/ising; python3.12 -IS - <<'PY'
+from assess import *
+g=json.load(open("q9n4/network.json"))
+n=len(g["vertices"])
+z=min((eval_order(g,[i]+[j for j in range(n)if j!=i]),i) for i in range(4,58))
+print(z)
+i=z[1];r=mapping(g,[i]+[j for j in range(n) if j!=i])
+import pathlib
+p=pathlib.Path('n4alt');p.mkdir(exist_ok=True)
+(p/'network.json').write_text(json.dumps(r,separators=(',',':'))+'\n')
+PY
+python3.12 -BS ../../inputs/ising/verifier/check.py n4alt >n4alt/check.txt; code=$?
+python3.12 -IS -c 'import json; d=json.load(open("n4alt/check.txt"));print(d.get("theta_decimal_interval"),d.get("status"),d.get("valid"),d.get("reason"),d.get("work_used"))'
+exit $code
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ModuleNotFoundError: No module named 'assess'
+zsh:28: no such file or directory: n4alt/check.txt
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'n4alt/check.txt'
+Exit 1 2026-12-17 15:54:00 UTC
